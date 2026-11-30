@@ -1,0 +1,19 @@
+<ul>
+  @for (t of transacoes(); track t._id) {
+    <li [style.border-left-color]="cor(t.categoria)">
+      <div>
+        <strong>{{ t.descricao }}</strong><br />
+        <span class="tag" [style.background]="cor(t.categoria)">{{ t.categoria }}</span>
+        <small>{{ t.data | date: 'dd/MM/yyyy' : 'UTC' }}</small>
+      </div>
+
+      <span [class]="t.tipo === 'receita' ? 'entrada' : 'saida'">
+        {{ t.tipo === 'receita' ? '+' : '−' }} {{ t.valor | currency: 'BRL' }}
+      </span>
+
+      <button type="button" (click)="remover.emit(t)">Excluir</button>
+    </li>
+  } @empty {
+    <li class="vazio">Nenhuma movimentação.</li>
+  }
+</ul>

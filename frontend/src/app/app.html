@@ -1,0 +1,22 @@
+<main>
+  <h1>Controle financeiro</h1>
+
+  <p class="saldo" [class.negativo]="saldo() < 0">
+    Saldo: <strong>{{ saldo() | currency: 'BRL' }}</strong>
+  </p>
+
+  <app-formulario (criada)="carregar()" />
+
+  <h2>Movimentações</h2>
+  <label>
+    Filtrar por categoria
+    <select #f (change)="filtro.set(f.value)">
+      <option>Todas</option>
+      @for (c of categorias; track c) {
+        <option>{{ c }}</option>
+      }
+    </select>
+  </label>
+
+  <app-lista [transacoes]="filtradas()" (remover)="remover($event)" />
+</main>
